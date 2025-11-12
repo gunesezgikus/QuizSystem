@@ -8,15 +8,16 @@ public class QuizImpl<T extends IQuestion> implements IQuiz<T> {
     private String title;
     private List<T> questions= new ArrayList<>();
 
+    public QuizImpl() {}
+
     public QuizImpl(String title) {
         this.title = title;
         this.questions = new ArrayList<>();
     }
 
     @Override
-    public String getTitle() {
-        return title;
-    }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
 
     @Override
     public void addQuestion(T question) {
@@ -24,12 +25,15 @@ public class QuizImpl<T extends IQuestion> implements IQuiz<T> {
     }
 
     @Override
-    public List<T> getQuestions() {
-        return questions;
-    }
+    public List<T> getQuestions() { return questions; }
+    public void setQuestions(List<T> questions) { this.questions = questions; }
 
     @Override
     public int calculateScore() {
-        return 0;
+        int total = 0;
+        for(IQuestion q : questions) {
+            total += q.getPoints();
+        }
+        return total;
     }
 }

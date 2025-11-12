@@ -1,0 +1,26 @@
+{
+  "title" : "Java Basics Quiz",
+  "questions" : [ {
+    "type" : "truefalse",
+    "text" : "Java is platform independent?",
+    "points" : 5,
+    "correctAnswer" : true
+  }, {
+    "type" : "multiplechoice",
+    "text" : "Which is an OOP principle?",
+    "points" : 5,
+    "options" : [ "Encapsulation", "Inheritance", "Abstraction", "All of the above" ],
+    "correctAnswer" : "All of the above"
+  }, {
+    "type" : "multiplechoice",
+    "text" : "Which keyword defines a subclass?",
+    "points" : 10,
+    "options" : [ "extends", "implements", "class" ],
+    "correctAnswer" : "extends"
+  }, {
+    "type" : "truefalse",
+    "text" : "Java supports multiple inheritance using classes.",
+    "points" : 3,
+    "correctAnswer" : false
+  } ]
+}
