@@ -1,0 +1,7 @@
+package quiz;
+
+public interface IQuestion {
+    String getText();
+    int getPoints();
+    boolean checkAnswer(Object UserResponse);
+}
