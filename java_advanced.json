@@ -1,0 +1,23 @@
+{
+    "title": "Java Advanced Quiz",
+    "questions": [
+        {
+            "type": "multiplechoice",
+            "text": "Which of these is a functional interface?",
+            "points": 10,
+            "options": [
+                "Runnable",
+                "Serializable",
+                "Cloneable",
+                "Remote"
+            ],
+            "correctAnswer": "Runnable"
+        },
+        {
+            "type": "truefalse",
+            "text": "Stream API was introduced in Java 8.",
+            "points": 5,
+            "correctAnswer": true
+        }
+    ]
+}
