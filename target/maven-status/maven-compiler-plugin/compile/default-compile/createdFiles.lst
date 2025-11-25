@@ -1,14 +1,7 @@
 quiz\AbstractQuestion.class
 quiz\IAnswer.class
 quiz\MultipleChoiceQuestion.class
-quiz\Main.class
-quiz\QuizFileHandler.class
 quiz\IQuestion.class
-quiz\gui\QuizApp$1.class
-module-info.class
 quiz\TrueFalseQuestion.class
 quiz\gui\QuizApp.class
-quiz\QuizImpl.class
-quiz\AnswerImpl.class
 quiz\IQuiz.class
-quiz\Main$1.class
