@@ -12,8 +12,10 @@ public class Quiz<T extends IQuestion> implements IQuiz<T> {
     private Long id;
 
     private String title;
+    private String description;
 
     @OneToMany(targetEntity = AbstractQuestion.class, cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @JoinColumn(name = "quiz_id")
     private List<T> questions = new ArrayList<>();
 
     public Quiz() {
@@ -21,6 +23,12 @@ public class Quiz<T extends IQuestion> implements IQuiz<T> {
 
     public Quiz(String title) {
         this.title = title;
+        this.questions = new ArrayList<>();
+    }
+
+    public Quiz(String title, String description) {
+        this.title = title;
+        this.description = description;
         this.questions = new ArrayList<>();
     }
 
@@ -39,6 +47,14 @@ public class Quiz<T extends IQuestion> implements IQuiz<T> {
 
     public void setTitle(String title) {
         this.title = title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     @Override

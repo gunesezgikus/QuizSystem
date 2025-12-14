@@ -1,10 +1,10 @@
 C:\Users\gunes\IdeaProjects\QuizSystem\src\main\java\quiz\AbstractQuestion.java
 C:\Users\gunes\IdeaProjects\QuizSystem\src\main\java\quiz\service\QuizService.java
-C:\Users\gunes\IdeaProjects\QuizSystem\src\main\java\quiz\service\JsonQuizHandler.java
 C:\Users\gunes\IdeaProjects\QuizSystem\src\main\java\quiz\TrueFalseQuestion.java
 C:\Users\gunes\IdeaProjects\QuizSystem\src\main\java\quiz\IAnswer.java
 C:\Users\gunes\IdeaProjects\QuizSystem\src\main\java\quiz\IQuiz.java
 C:\Users\gunes\IdeaProjects\QuizSystem\src\main\java\quiz\repository\QuizRepository.java
+C:\Users\gunes\IdeaProjects\QuizSystem\src\main\java\quiz\config\DataInitializer.java
 C:\Users\gunes\IdeaProjects\QuizSystem\src\main\java\quiz\gui\QuizApp.java
 C:\Users\gunes\IdeaProjects\QuizSystem\src\main\java\quiz\IQuestion.java
 C:\Users\gunes\IdeaProjects\QuizSystem\src\main\java\quiz\MultipleChoiceQuestion.java

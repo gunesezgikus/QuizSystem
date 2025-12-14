@@ -8,7 +8,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
@@ -22,7 +21,6 @@ public class QuizApp extends Application {
 
     private ConfigurableApplicationContext applicationContext;
     private QuizService quizService;
-    private quiz.service.JsonQuizHandler jsonQuizHandler;
 
     private Stage primaryStage;
     private Quiz<AbstractQuestion> currentQuiz;
@@ -33,7 +31,6 @@ public class QuizApp extends Application {
     public void init() {
         applicationContext = new SpringApplicationBuilder(QuizSystemApplication.class).run();
         quizService = applicationContext.getBean(QuizService.class);
-        jsonQuizHandler = applicationContext.getBean(quiz.service.JsonQuizHandler.class);
     }
 
     @Override
@@ -55,7 +52,7 @@ public class QuizApp extends Application {
         view.setPadding(new Insets(20));
         view.setAlignment(Pos.CENTER);
 
-        Label titleLabel = new Label("Select a Quiz");
+        Label titleLabel = new Label("Available Quizzes");
         titleLabel.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
 
         VBox quizList = new VBox(10);
@@ -64,17 +61,27 @@ public class QuizApp extends Application {
         List<Quiz<AbstractQuestion>> quizzes = quizService.getAllQuizzes();
 
         if (quizzes.isEmpty()) {
-            quizList.getChildren().add(new Label("No quizzes found in database."));
-            // Optional: Add a button to create dummy data for testing
-            Button createDataBtn = new Button("Create Demo Quiz");
-            createDataBtn.setOnAction(e -> createDemoData());
-            quizList.getChildren().add(createDataBtn);
+            quizList.getChildren().add(new Label("No quizzes found."));
         } else {
             for (Quiz<AbstractQuestion> quiz : quizzes) {
-                Button quizButton = new Button(quiz.getTitle());
-                quizButton.setStyle("-fx-font-size: 16px; -fx-min-width: 200px;");
-                quizButton.setOnAction(e -> loadAndStartQuiz(quiz));
-                quizList.getChildren().add(quizButton);
+                VBox quizRow = new VBox(5);
+                quizRow.setAlignment(Pos.CENTER);
+                quizRow.setStyle(
+                        "-fx-border-color: #cccccc; -fx-border-radius: 5px; -fx-padding: 10px; -fx-background-color: #f9f9f9;");
+                quizRow.setMaxWidth(400);
+
+                Label nameLabel = new Label(quiz.getTitle());
+                nameLabel.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
+
+                Label descLabel = new Label(quiz.getDescription() != null ? quiz.getDescription() : "No description");
+                descLabel.setWrapText(true);
+
+                Button startButton = new Button("Start Quiz");
+                startButton.setStyle("-fx-font-size: 14px; -fx-background-color: #4CAF50; -fx-text-fill: white;");
+                startButton.setOnAction(e -> loadAndStartQuiz(quiz));
+
+                quizRow.getChildren().addAll(nameLabel, descLabel, startButton);
+                quizList.getChildren().add(quizRow);
             }
         }
 
@@ -84,74 +91,8 @@ public class QuizApp extends Application {
 
         view.getChildren().addAll(titleLabel, scrollPane);
 
-        // Import/Export Buttons
-        HBox ioBox = new HBox(10);
-        ioBox.setAlignment(Pos.CENTER);
-
-        Button exportBtn = new Button("Export to JSON");
-        exportBtn.setOnAction(e -> exportData());
-
-        Button importBtn = new Button("Import from JSON");
-        importBtn.setOnAction(e -> importData());
-
-        ioBox.getChildren().addAll(exportBtn, importBtn);
-        view.getChildren().add(ioBox);
-
         primaryStage.setScene(new Scene(view, 600, 500));
         primaryStage.show();
-    }
-
-    private void exportData() {
-        javafx.stage.FileChooser fileChooser = new javafx.stage.FileChooser();
-        fileChooser.setTitle("Export Quizzes");
-        fileChooser.getExtensionFilters().add(new javafx.stage.FileChooser.ExtensionFilter("JSON Files", "*.json"));
-        java.io.File file = fileChooser.showSaveDialog(primaryStage);
-        if (file != null) {
-            try {
-                jsonQuizHandler.exportQuizzes(quizService.getAllQuizzes(), file);
-                new Alert(Alert.AlertType.INFORMATION, "Export Successful!").showAndWait();
-            } catch (Exception ex) {
-                new Alert(Alert.AlertType.ERROR, "Export Failed: " + ex.getMessage()).showAndWait();
-            }
-        }
-    }
-
-    private void importData() {
-        javafx.stage.FileChooser fileChooser = new javafx.stage.FileChooser();
-        fileChooser.setTitle("Import Quizzes");
-        fileChooser.getExtensionFilters().add(new javafx.stage.FileChooser.ExtensionFilter("JSON Files", "*.json"));
-        java.io.File file = fileChooser.showOpenDialog(primaryStage);
-        if (file != null) {
-            try {
-                List<Quiz<AbstractQuestion>> quizzes = jsonQuizHandler.importQuizzes(file);
-                for (Quiz<AbstractQuestion> q : quizzes) {
-                    // Reset IDs to ensure they are treated as new entities
-                    q.setId(null);
-                    for (AbstractQuestion aq : q.getQuestions()) {
-                        aq.setId(null);
-                    }
-                    quizService.saveQuiz(q);
-                }
-                showSelectionView(); // Refresh
-                new Alert(Alert.AlertType.INFORMATION, "Import Successful!").showAndWait();
-            } catch (Exception ex) {
-                new Alert(Alert.AlertType.ERROR, "Import Failed: " + ex.getMessage()).showAndWait();
-            }
-        }
-    }
-
-    private void createDemoData() {
-        Quiz<AbstractQuestion> quiz = new Quiz<>("Java Demo Quiz");
-        quiz.addQuestion(
-                new TrueFalseQuestion("Spring Boot makes it easy to create stand-alone applications.", 10, true));
-        quiz.addQuestion(new MultipleChoiceQuestion(
-                "Which annotation is used to mark a class as a Service?",
-                10,
-                List.of("@Controller", "@Service", "@Repository", "@Component"),
-                "@Service"));
-
-        quizService.saveQuiz(quiz);
-        showSelectionView(); // Refresh
     }
 
     private void loadAndStartQuiz(Quiz<AbstractQuestion> quiz) {

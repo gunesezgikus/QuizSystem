@@ -1,7 +1,12 @@
+quiz\QuizSystemApplication.class
 quiz\AbstractQuestion.class
 quiz\IAnswer.class
 quiz\MultipleChoiceQuestion.class
+quiz\service\QuizService.class
+quiz\Quiz.class
 quiz\IQuestion.class
 quiz\TrueFalseQuestion.class
 quiz\gui\QuizApp.class
+quiz\config\DataInitializer.class
+quiz\repository\QuizRepository.class
 quiz\IQuiz.class
