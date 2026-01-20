@@ -2,6 +2,7 @@ quiz\QuizSystemApplication.class
 quiz\AbstractQuestion.class
 quiz\IAnswer.class
 quiz\MultipleChoiceQuestion.class
+quiz\service\ExternalQuizService$1.class
 quiz\service\QuizService.class
 quiz\Quiz.class
 quiz\IQuestion.class
@@ -10,3 +11,4 @@ quiz\gui\QuizApp.class
 quiz\controller\QuizWebController.class
 quiz\repository\QuizRepository.class
 quiz\IQuiz.class
+quiz\service\ExternalQuizService.class

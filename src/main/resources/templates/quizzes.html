@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <title>Available Quizzes</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body>
     <div class="container">
         <h1>Available Quizzes</h1>
-        
+
         <div th:if="${#lists.isEmpty(quizzes)}" class="card">
             <p style="text-align: center;">No quizzes available at the moment.</p>
         </div>
@@ -22,6 +24,27 @@
                 <a th:href="@{/quizzes/{id}(id=${quiz.id})}" class="btn">Start Quiz</a>
             </li>
         </ul>
+
+        <div style="margin-top: 30px; text-align: center; border-top: 1px solid #ddd; padding-top: 20px;">
+            <h3>External Sources</h3>
+            <form th:action="@{/quizzes/load-external}" method="post">
+                <button type="submit" class="btn" style="background-color: #9b59b6;">Load External Quiz (Async)</button>
+            </form>
+            <p style="font-size: 0.9em; color: #7f8c8d; margin-top: 5px;">
+                (Simulates 3s delay in background)
+            </p>
+        </div>
+
+        <div style="margin-top: 30px; text-align: center; border-top: 1px solid #ddd; padding-top: 20px;">
+            <h3>External Sources</h3>
+            <form th:action="@{/quizzes/load-external}" method="post">
+                <button type="submit" class="btn" style="background-color: #9b59b6;">Load External Quiz (Async)</button>
+            </form>
+            <p style="font-size: 0.9em; color: #7f8c8d; margin-top: 5px;">
+                (Simulates 3s delay in background)
+            </p>
+        </div>
     </div>
 </body>
+
 </html>

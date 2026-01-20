@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import quiz.AbstractQuestion;
 import quiz.MultipleChoiceQuestion;
 import quiz.Quiz;
+import quiz.service.ExternalQuizService;
 import quiz.service.QuizService;
 
 import java.util.HashMap;
@@ -19,16 +20,29 @@ import java.util.stream.Collectors;
 public class QuizWebController {
 
     private final QuizService quizService;
+    private final ExternalQuizService externalQuizService;
 
     @Autowired
-    public QuizWebController(QuizService quizService) {
+    public QuizWebController(QuizService quizService, ExternalQuizService externalQuizService) {
         this.quizService = quizService;
+        this.externalQuizService = externalQuizService;
     }
 
     @GetMapping
     public String listQuizzes(Model model) {
         model.addAttribute("quizzes", quizService.getAllQuizzes());
         return "quizzes";
+    }
+
+    @PostMapping("/load-external")
+    public String loadExternalQuizzes() {
+        externalQuizService.loadExternalQuizzes().thenAccept(quizzes -> {
+            // Once loaded, save to database
+            quizzes.forEach(quizService::saveQuiz);
+        });
+
+        // Return immediately while background task runs
+        return "redirect:/quizzes";
     }
 
     @GetMapping("/{id}")

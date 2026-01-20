@@ -1,0 +1,26 @@
+[
+  {
+    "title": "JSON Loaded Quiz",
+    "description": "This quiz was loaded from a JSON file!",
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "text": "Which Java library is used for JSON processing?",
+        "points": 10,
+        "options": [
+          "Gson",
+          "Jackson",
+          "Moshi",
+          "All of the above"
+        ],
+        "correctAnswer": "Jackson"
+      },
+      {
+        "type": "true_false",
+        "text": "Spring Boot is a Java framework.",
+        "points": 5,
+        "correctAnswer": true
+      }
+    ]
+  }
+]

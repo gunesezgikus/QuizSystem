@@ -1,11 +1,18 @@
 package quiz;
 
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import jakarta.persistence.*;
 
 //AbstractQuestion objects can be saved to the database
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "question_type", discriminatorType = DiscriminatorType.STRING)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "type")
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = MultipleChoiceQuestion.class, name = "multiple_choice"),
+        @JsonSubTypes.Type(value = TrueFalseQuestion.class, name = "true_false")
+})
 public abstract class AbstractQuestion implements IQuestion {
 
     @Id
