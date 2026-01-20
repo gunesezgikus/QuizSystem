@@ -1,7 +1,7 @@
 package quiz.gui;
 
 import javafx.application.Application;
-import javafx.application.Platform;
+import javafx.application.Platform; //manages lifecycle operations(create,use,update,destroy)
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -13,7 +13,6 @@ import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
 import quiz.*;
 import quiz.service.QuizService;
-import quiz.QuizSystemApplication;
 
 import java.util.List;
 
@@ -29,6 +28,7 @@ public class QuizApp extends Application {
 
     @Override
     public void init() {
+        // database connections established, settings are loaded, all beans are created
         applicationContext = new SpringApplicationBuilder(QuizSystemApplication.class).run();
         quizService = applicationContext.getBean(QuizService.class);
     }
@@ -191,8 +191,8 @@ public class QuizApp extends Application {
         primaryStage.setScene(new Scene(view, 600, 400));
     }
 
-    // --- VIEW: ERROR ---
     private void showError(String message) {
+        // StackPane aligns objects to the center by default, it makes alignment easier.
         StackPane root = new StackPane();
         VBox box = new VBox(10);
         box.setAlignment(Pos.CENTER);

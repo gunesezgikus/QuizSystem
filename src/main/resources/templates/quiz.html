@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${quiz.title}">Quiz</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <h2 th:text="${quiz.title}">Quiz Title</h2>
+            <p th:text="${quiz.description}" style="text-align: center; color: #7f8c8d; margin-bottom: 30px;"></p>
+
+            <form th:action="@{/quizzes/{id}/submit(id=${quiz.id})}" method="post">
+
+                <div th:each="question, stat : ${quiz.questions}" class="question-block">
+                    <div class="question-text">
+                        <span th:text="${stat.count} + '. ' + ${question.text}">1. Question Text</span>
+                    </div>
+
+                    <!-- Multiple Choice Question -->
+                    <div th:if="${question instanceof T(quiz.MultipleChoiceQuestion)}" class="options">
+                        <label th:each="option : ${question.options}" class="option-label">
+                            <input type="radio" th:name="'question_' + ${stat.index}" th:value="${option}" required>
+                            <span th:text="${option}">Option Text</span>
+                        </label>
+                    </div>
+
+                    <!-- True/False Question -->
+                    <div th:if="${question instanceof T(quiz.TrueFalseQuestion)}" class="options">
+                        <label class="option-label">
+                            <input type="radio" th:name="'question_' + ${stat.index}" th:value="true" required>
+                            True
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" th:name="'question_' + ${stat.index}" th:value="false">
+                            False
+                        </label>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button type="submit" class="btn btn-large">Submit Answers</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

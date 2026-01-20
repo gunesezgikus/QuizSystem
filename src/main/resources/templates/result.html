@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Results</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="card" style="text-align: center;">
+            <h1>Quiz Finished!</h1>
+            <h3 th:text="${quizTitle}" style="color: #7f8c8d;">Quiz Title</h3>
+
+            <div class="score-display">
+                <span th:text="${score}">0</span> / <span th:text="${maxScore}">100</span>
+            </div>
+
+            <p>Great job! You have completed the quiz.</p>
+
+            <div style="margin-top: 30px;">
+                <a th:href="@{/quizzes}" class="btn">Back to Quiz List</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

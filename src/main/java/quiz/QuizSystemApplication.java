@@ -7,6 +7,6 @@ import quiz.gui.QuizApp;
 @SpringBootApplication
 public class QuizSystemApplication {
     public static void main(String[] args) {
-        Application.launch(QuizApp.class, args);
+        Application.launch(QuizApp.class, args); 
     }
 }

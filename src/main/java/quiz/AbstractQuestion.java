@@ -2,6 +2,7 @@ package quiz;
 
 import jakarta.persistence.*;
 
+//AbstractQuestion objects can be saved to the database
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "question_type", discriminatorType = DiscriminatorType.STRING)
@@ -48,5 +49,6 @@ public abstract class AbstractQuestion implements IQuestion {
         this.points = points;
     }
 
+    // to group different response types under a single abstract method.
     public abstract boolean checkAnswer(Object userResponse);
 }

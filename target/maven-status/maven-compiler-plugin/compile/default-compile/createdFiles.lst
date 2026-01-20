@@ -7,6 +7,6 @@ quiz\Quiz.class
 quiz\IQuestion.class
 quiz\TrueFalseQuestion.class
 quiz\gui\QuizApp.class
-quiz\config\DataInitializer.class
+quiz\controller\QuizWebController.class
 quiz\repository\QuizRepository.class
 quiz\IQuiz.class

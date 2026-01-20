@@ -15,7 +15,7 @@ public class Quiz<T extends IQuestion> implements IQuiz<T> {
     private String description;
 
     @OneToMany(targetEntity = AbstractQuestion.class, cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    @JoinColumn(name = "quiz_id")
+    @JoinColumn(name = "quiz_id") // determines the question belongs to which quiz
     private List<T> questions = new ArrayList<>();
 
     public Quiz() {

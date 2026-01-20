@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Available Quizzes</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>Available Quizzes</h1>
+        
+        <div th:if="${#lists.isEmpty(quizzes)}" class="card">
+            <p style="text-align: center;">No quizzes available at the moment.</p>
+        </div>
+
+        <ul class="quiz-list" th:unless="${#lists.isEmpty(quizzes)}">
+            <li th:each="quiz : ${quizzes}" class="quiz-item">
+                <div class="quiz-info">
+                    <h3 th:text="${quiz.title}">Quiz Title</h3>
+                    <p th:text="${quiz.description}">Quiz Description</p>
+                </div>
+                <a th:href="@{/quizzes/{id}(id=${quiz.id})}" class="btn">Start Quiz</a>
+            </li>
+        </ul>
+    </div>
+</body>
+</html>

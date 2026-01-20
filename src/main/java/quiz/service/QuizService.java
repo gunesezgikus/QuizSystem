@@ -1,7 +1,7 @@
 package quiz.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Service;//business logic class and should be managed by Spring
 import quiz.Quiz;
 import quiz.AbstractQuestion;
 import quiz.repository.QuizRepository;
@@ -14,6 +14,7 @@ public class QuizService {
 
     private final QuizRepository quizRepository;
 
+    // Spring create QuizRepository object automatically
     @Autowired
     public QuizService(QuizRepository quizRepository) {
         this.quizRepository = quizRepository;
